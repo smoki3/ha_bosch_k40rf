@@ -54,6 +54,17 @@ from .models import (
 
 _LOGGER = logging.getLogger(__name__)
 
+
+def _parse_firmware_major(firmware: Any) -> int | None:
+    """Return the major version integer from a firmware string, or None."""
+    if not firmware:
+        return None
+    major_str = str(firmware).strip().lstrip("vV").split(".", 1)[0]
+    try:
+        return int(major_str)
+    except ValueError:
+        return None
+
 # In hybrid systems these general heat source resources belong to the boiler:
 # (resource_id, value_key or None, translation_key)
 HYBRID_BOILER_NAME_KEYS: tuple[tuple[str, str | None, str], ...] = (
@@ -637,13 +648,19 @@ class BoschK40Sensor(CoordinatorEntity[BoschK40DataUpdateCoordinator], SensorEnt
         ):
             try:
                 float_val = float(raw_val)
-                # In hybrid systems (HM200), heat source volume flow is reported in 10 L/h steps
+                # In hybrid systems (HM200), firmware < 16.00 reports volume flow in 10 L/h steps;
+                # starting with 16.00 it is reported directly in L/h.
                 if (
                     self.coordinator.is_hybrid_system
                     and self.entity_description.translation_key
                     in ("pump_volume_flow", "brine_volume_flow")
                 ):
-                    float_val *= 10
+                    fw_major = _parse_firmware_major(
+                        self.coordinator.gateway_info.get("firmware")
+                        or self.coordinator.get_value("/gateway/versionFirmware")
+                    )
+                    if fw_major is None or fw_major < 16:
+                        float_val *= 10
                 if float_val.is_integer() and self.entity_description.device_class in (
                     SensorDeviceClass.DURATION,
                     SensorDeviceClass.AQI,
