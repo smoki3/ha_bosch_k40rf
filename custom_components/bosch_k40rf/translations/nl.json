@@ -872,6 +872,9 @@
       "src_displaycode": {
         "name": "Displaycode"
       },
+      "src_causecode": {
+        "name": "Oorzaakcode"
+      },
       "src_systempumppressuredifference": {
         "name": "Verschildruk systeempomp"
       },
@@ -937,6 +940,9 @@
       },
       "gweebus_cem_id": {
         "name": "EEBus CEM-ID"
+      },
+      "gweebus_cem_ski": {
+        "name": "EEBus CEM-SKI"
       },
       "gweebus_status": {
         "name": "EEBus-status"
@@ -1209,6 +1215,9 @@
       },
       "hybman_highoutdoortempstopheating": {
         "name": "Verwarming gestopt door hoge buitentemperatuur (zomer)"
+      },
+      "hybman_backupblockingactive": {
+        "name": "Back-upblokkering actief"
       },
       "src_relaystatus_3wayvalve": {
         "name": "Driewegklep ketel"

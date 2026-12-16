@@ -869,6 +869,9 @@
       "src_displaycode": {
         "name": "Código de pantalla"
       },
+      "src_causecode": {
+        "name": "Código de causa"
+      },
       "src_systempumppressuredifference": {
         "name": "Presión diferencial de la bomba del sistema"
       },
@@ -910,6 +913,9 @@
       },
       "gweebus_cem_id": {
         "name": "ID de CEM EEBus"
+      },
+      "gweebus_cem_ski": {
+        "name": "SKI de CEM EEBus"
       },
       "gweebus_status": {
         "name": "Estado de EEBus"
@@ -1182,6 +1188,9 @@
       },
       "hybman_highoutdoortempstopheating": {
         "name": "Calefacción detenida por temperatura exterior alta (verano)"
+      },
+      "hybman_backupblockingactive": {
+        "name": "Bloqueo de respaldo activo"
       },
       "src_relaystatus_3wayvalve": {
         "name": "Válvula de 3 vías de la caldera"

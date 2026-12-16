@@ -878,6 +878,9 @@
       "src_displaycode": {
         "name": "Display code"
       },
+      "src_causecode": {
+        "name": "Cause code"
+      },
       "src_systempumppressuredifference": {
         "name": "System pump pressure difference"
       },
@@ -943,6 +946,9 @@
       },
       "gweebus_cem_id": {
         "name": "EEBus CEM ID"
+      },
+      "gweebus_cem_ski": {
+        "name": "EEBus CEM SKI"
       },
       "gweebus_status": {
         "name": "EEBus status"
@@ -1215,6 +1221,9 @@
       },
       "hybman_highoutdoortempstopheating": {
         "name": "Heating stopped high outdoor temperature (summer)"
+      },
+      "hybman_backupblockingactive": {
+        "name": "Backup blocking active"
       },
       "src_relaystatus_3wayvalve": {
         "name": "Boiler 3-way valve"

@@ -3305,6 +3305,7 @@ SIGNAL_NAME_MAP: dict[str, tuple[str, SensorDeviceClass | None, SensorStateClass
     "SRC.Fan.ActualSpeed": ("Fan speed", None, SensorStateClass.MEASUREMENT, "rpm"),
     "SRC.FlameCurrent": ("Flame current", None, SensorStateClass.MEASUREMENT, "µA"),
     "SRC.DisplayCode": ("Display code", None, None, None),
+    "SRC.CauseCode": ("Cause code", None, None, None),
     "HC1MOD.FlowTemp": ("Heating circuit supply temperature", SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT, UnitOfTemperature.CELSIUS),
     "SC.HC1.FlowTempSetp": ("Heating circuit supply temperature (setpoint)", SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT, UnitOfTemperature.CELSIUS),
     "SC.HC1.MaxFlowTempSetp": ("Max heating circuit supply temperature (setpoint)", SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT, UnitOfTemperature.CELSIUS),
@@ -3320,10 +3321,10 @@ SIGNAL_NAME_MAP: dict[str, tuple[str, SensorDeviceClass | None, SensorStateClass
     "SRC.HC1.FlowCtrl.ReqFlowTemp": ("Requested supply temperature", SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT, UnitOfTemperature.CELSIUS),
     "SC.DHW1.HolidayMode": ("Holiday mode", None, None, None),
     "SC.DHW1.HolidayModeNew": ("Holiday mode", None, None, None),
-    "SOLAR.HeatCount.Minus1DailySolarGain": ("Solar gain previous day", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.KILO_WATT_HOUR),
-    "SOLAR.HeatCount.Minus1MonthlySolarGain": ("Solar gain previous month", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.KILO_WATT_HOUR),
+    "SOLAR.HeatCount.Minus1DailySolarGain": ("Solar gain previous day", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.WATT_HOUR),
+    "SOLAR.HeatCount.Minus1MonthlySolarGain": ("Solar gain previous month", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.WATT_HOUR),
     "SOLAR.HeatCount.Minus1YearlySolarGain": ("Solar gain previous year", SensorDeviceClass.ENERGY, SensorStateClass.TOTAL_INCREASING, UnitOfEnergy.KILO_WATT_HOUR),
-    "SOLAR.HeatCount.TotalLastMinus1HourGain": ("Solar gain last hour", SensorDeviceClass.ENERGY, None, UnitOfEnergy.KILO_WATT_HOUR),
+    "SOLAR.HeatCount.TotalLastMinus1HourGain": ("Solar gain last hour", SensorDeviceClass.ENERGY, None, UnitOfEnergy.WATT_HOUR),
 
     # Seasonal optimization & CUHP signals
     "SC.SeasonOpt.Mode": ("Seasonal optimization mode", None, None, None),
@@ -3348,6 +3349,7 @@ SIGNAL_NAME_MAP: dict[str, tuple[str, SensorDeviceClass | None, SensorStateClass
     "HC1MOD.FlowCtrl.MixerPosition": ("Mixer position", None, SensorStateClass.MEASUREMENT, "%"),
     # EEBus (Gateway)
     "GWEEBUS.CEM.ID": ("EEBus CEM ID", None, None, None),
+    "GWEEBUS.CEM.SKI": ("EEBus CEM SKI", None, None, None),
     "GWEEBUS.Status": ("EEBus Status", None, None, None),
     "GWEEBUS.CommissioningStatus": ("EEBus commissioning status", None, None, None),
 }
@@ -3364,6 +3366,7 @@ SIGNAL_BINARY_MAP: dict[str, tuple[str, BinarySensorDeviceClass | None, str | No
     "HYBMAN.LowOutdoorTempStopHeating": ("Heating stopped low outdoor temperature", None, "mdi:thermometer-chevron-down"),
     "HYBMAN.HighestPermittedTemp": ("Highest permitted temperature exceeded", BinarySensorDeviceClass.PROBLEM, "mdi:thermometer-alert"),
     "HYBMAN.HighOutdoorTempStopHeating": ("Heating stopped high outdoor temperature (summer)", None, "mdi:thermometer-chevron-up"),
+    "HYBMAN.BackupBlockingActive": ("Backup blocking active", None, "mdi:radiator-off"),
 
     # Boiler (MC110 / burner)
     "SRC.RelayStatus.3WayValve": ("Boiler 3-way valve", BinarySensorDeviceClass.OPENING, "mdi:valve"),

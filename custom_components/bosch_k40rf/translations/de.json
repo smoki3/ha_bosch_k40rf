@@ -878,6 +878,9 @@
       "src_displaycode": {
         "name": "Display-Code"
       },
+      "src_causecode": {
+        "name": "Ursachencode"
+      },
       "src_systempumppressuredifference": {
         "name": "Systempumpe Differenzdruck"
       },
@@ -943,6 +946,9 @@
       },
       "gweebus_cem_id": {
         "name": "EEBus CEM ID"
+      },
+      "gweebus_cem_ski": {
+        "name": "EEBus CEM SKI"
       },
       "gweebus_status": {
         "name": "EEBus Status"
@@ -1215,6 +1221,9 @@
       },
       "hybman_highoutdoortempstopheating": {
         "name": "Heizstopp Hohe Außentemperatur (Sommer)"
+      },
+      "hybman_backupblockingactive": {
+        "name": "Backup-Sperre aktiv"
       },
       "src_relaystatus_3wayvalve": {
         "name": "3-Wege-Ventil Kessel"
